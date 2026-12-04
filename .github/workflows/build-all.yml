@@ -123,13 +123,20 @@ jobs:
         run: |
           set -euo pipefail
           cargo tauri ios init --ci
-          python3 -c '
-          p = "src-tauri/gen/apple/puresport.xcodeproj/project.pbxproj"
-          s = open(p).read()
-          s = s.replace("CODE_SIGN_STYLE = Automatic;", "CODE_SIGN_STYLE = Manual;\n\t\t\t\tCODE_SIGNING_ALLOWED = NO;\n\t\t\t\tCODE_SIGNING_REQUIRED = NO;\n\t\t\t\tCODE_SIGN_IDENTITY = \"\";")
-          open(p, "w").write(s)
-          '
-          cargo tauri ios build --ci || true
+          mkdir -p /tmp/xcode-wrap
+          cat << 'EOF' > /tmp/xcode-wrap/xcodebuild
+          #!/usr/bin/env bash
+          ARGS=()
+          for a in "$@"; do
+            if [ "$a" = "-allowProvisioningUpdates" ]; then
+              continue
+            fi
+            ARGS+=("$a")
+          done
+          exec /usr/bin/xcodebuild "${ARGS[@]}" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+          EOF
+          chmod +x /tmp/xcode-wrap/xcodebuild
+          PATH="/tmp/xcode-wrap:$PATH" cargo tauri ios build --ci || true
           mkdir -p Payload
           APP_PATH=$(find src-tauri/gen/apple -name "*.app" -type d | head -n 1)
           if [ -z "$APP_PATH" ]; then
