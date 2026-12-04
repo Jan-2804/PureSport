@@ -122,6 +122,13 @@ jobs:
       - name: Init iOS project & build unsigned .ipa
         run: |
           set -euo pipefail
+          python3 -c '
+          import json
+          p = "src-tauri/tauri.conf.json"
+          d = json.load(open(p))
+          d["version"] = "1.0.${{ github.run_number }}"
+          json.dump(d, open(p, "w"), indent=2)
+          '
           cargo tauri ios init --ci
           mkdir -p /tmp/xcode-wrap
           cat << 'EOF' > /tmp/xcode-wrap/xcodebuild
