@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PureSport</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-title">PureSport</span>
+      </div>
+      <div class="top-actions">
+        <span id="last-updated" class="muted-text"></span>
+        <button id="refresh-btn" class="icon-btn" title="Aktualisieren" aria-label="Aktualisieren">↻</button>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content"></main>
+
+    <nav class="tab-bar" aria-label="Hauptnavigation">
+      <button class="tab-btn active" data-tab="myday">
+        <span class="tab-icon">★</span>
+        <span class="tab-label">Mein Tag</span>
+      </button>
+      <button class="tab-btn" data-tab="football">
+        <span class="tab-icon">⚽</span>
+        <span class="tab-label">Fußball</span>
+      </button>
+      <button class="tab-btn" data-tab="f1">
+        <span class="tab-icon">🏁</span>
+        <span class="tab-label">Formel 1</span>
+      </button>
+      <button class="tab-btn" data-tab="favorites">
+        <span class="tab-icon">⚙</span>
+        <span class="tab-label">Favoriten</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Spieldetails</h3>
+        <button id="modal-close" class="icon-btn" aria-label="Schließen">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "PureSport Source",
+  "subtitle": "Persönliche Sport-App ohne News",
+  "description": "Automatisch aktualisierte Releases für PureSport (iOS .ipa).",
+  "iconURL": "https://raw.githubusercontent.com/OWNER/PureSport/main/icon.png",
+  "website": "https://github.com/OWNER/PureSport",
+  "tintColor": "#2ED161",
+  "apps": [
+    {
+      "name": "PureSport",
+      "bundleIdentifier": "de.puresport.app",
+      "developerName": "PureSport",
+      "subtitle": "Nur deine Teams, Ligen & Formel 1",
+      "localizedDescription": "Reine Sport-App ohne News, Artikel oder Werbung. Live-Ergebnisse, Spielpläne, Tabellen und Formel-1-Kalender nur für deine Favoriten.",
+      "iconURL": "https://raw.githubusercontent.com/OWNER/PureSport/main/icon.png",
+      "tintColor": "#2ED161",
+      "category": "sports",
+      "versions": []
+    }
+  ]
+}

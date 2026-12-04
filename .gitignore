@@ -1,0 +1,7 @@
+src-tauri/target/
+src-tauri/gen/
+build/
+Payload/
+*.ipa
+*.apk
+.DS_Store
